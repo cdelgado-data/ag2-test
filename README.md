@@ -20,7 +20,7 @@ Client  -->  FastAPI bridge (:8000)  -->  AutoGen Studio (:8081)
 2. In AutoGen Studio UI (`http://localhost:8081`), create a model with:
    - **Model name**: `glm-4.7`
    - **API type**: OpenAI-compatible
-   - **Base URL**: `https://open.z.ai/api/paas/v4`
+   - **Base URL**: `https://api.z.ai/api/coding/paas/v4`
    - **API key**: your z.ai key
 
 ## Local Development
