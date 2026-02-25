@@ -1,0 +1,23 @@
+services:
+  autogen-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile.studio
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./studio_data:/root/.autogenstudio
+    environment:
+      - ZAI_API_KEY=${ZAI_API_KEY}
+
+  api-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTOGEN_STUDIO_URL=http://autogen-studio:8081
+      - ZAI_API_KEY=${ZAI_API_KEY}
+    depends_on:
+      - autogen-studio
